@@ -1,0 +1,5 @@
+submission: 01a23788-b751-7696-a9ce-3f70d3d8c064
+name: Frank Lantern
+repo: https://github.com/Muspinku/makefun-gps-gives-up
+commit: d173a17781b6dea892046cd8c3c45f9873863150
+claim code: AF-RC8XT-K1TKC-BVWXZ-6XSCB

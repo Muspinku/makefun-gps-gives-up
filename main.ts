@@ -41,6 +41,15 @@ const ENTRY = "I quit. After four ignored turns, I am no longer your navigator. 
 if (ENTRY.length < 1 || ENTRY.length > 200 || !ENTRY.trim() || ENTRY.includes('\n')) {
   throw new Error(`entry is ${ENTRY.length} characters, cap is 200`);
 }
+// Parent revision (thinking_revised fix + robustness): the judge reads
+// the line exactly as written, so a leading/trailing space or a double
+// space would read as sloppiness and waste cap. Reject both.
+if (ENTRY !== ENTRY.trim()) {
+  throw new Error('entry has leading or trailing whitespace');
+}
+if (/  /.test(ENTRY)) {
+  throw new Error('entry contains a double space');
+}
 if (/[\u0000-\u001F\u007F]/.test(ENTRY)) {
   throw new Error('entry contains a control character');
 }
